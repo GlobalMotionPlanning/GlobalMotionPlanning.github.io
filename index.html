@@ -347,16 +347,16 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
 <h2 id="applications">Applications</h2>
 <h3 id="steering">Humanoid dexterous manipulation</h3>
     <p class="lead">Steering tactile-reactive dexterous policies on a bimanual humanoid</p>
-    <p>GlobMP steers the action chunks of a learned policy (GR00T N1.7, &pi;<sub>0.5</sub>) on a bimanual robot with two XHAND1 hands. A meta-reasoner picks the constraint blocks once per episode, and GlobMP returns a curve that meets every block at every instant while staying close to the policy.</p>
+    <p>GlobMP steers the action chunks of a learned policy (GR00T N1.7) on a bimanual robot with two XHAND1 hands. A meta-reasoner picks the constraint blocks once per episode, and GlobMP returns a curve that meets every block at every instant while staying close to the policy.</p>
     <figure>
 <div class="card pipe-card"><svg id="pipe-svg" viewBox="0 0 1200 470" role="img" aria-label="Animated pipeline on the handover task: the meta-reasoner reads the head and left-wrist images once and sets the keep-out, keep-in and grip blocks for the tissue box; then, chunk after chunk, the expert policy proposes rho, GlobMP bends it into gamma around an obstacle inside a tube around rho, the robot tracks gamma at 30 Hz, and measured events (stall, touch, grasp force) feed back."></svg></div>
 <figcaption>Steered motion planning, illustrated on the handover task: the meta-reasoner sets keep-out, keep-in and grip blocks once; then, for every chunk, the policy proposes <span class="math">ρ</span> (grey, red where it would collide), GlobMP returns a smooth, collision-free curve <span class="math">γ</span> close to it, and the robot executes it at 30&nbsp;Hz. Measured events (stall, touch, grasp force) switch blocks and <span class="math">ρ</span> with no further call. Schematic.</figcaption>
 </figure>
 <!-- NOTE: in the XHand recordings the wrist-camera files are swapped (left_wrist shows the right hand). The wrist labels burned into teleop_*.mp4 and the "left wrist" thumbnail in the pipeline animation account for this; see teleop_composite.py before re-rendering. -->
-<div class="pills" id="tel-pills"><button class="pill" type="button" data-k="toy" aria-pressed="false" data-demo="1">Toy pick-and-place</button><button class="pill" type="button" data-k="mug" aria-pressed="false" data-demo="1">Mug into backpack</button><button class="pill" type="button" data-k="bag" aria-pressed="false">Bag into box</button><button class="pill" type="button" data-k="toyweight" aria-pressed="false" data-demo="1">Toy by weight</button><button class="pill" type="button" data-k="handover" aria-pressed="true">Tissue-box handover</button><button class="pill" type="button" data-k="tissue" aria-pressed="false">Pull a tissue</button><button class="pill" type="button" data-k="cup" aria-pressed="false">Heavy-light cup</button><button class="pill" type="button" data-k="plug" aria-pressed="false" data-demo="1">Plug into power strip</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button></div>
-<div class="player"><video id="tel-video" src="project_page/videos/teleop_handover.mp4?v=4" poster="project_page/posters/teleop_handover.jpg?v=4" controls autoplay muted loop playsinline preload="auto" aria-label="GlobMP rollout: head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time"></video></div>
-<figure><div class="card anim"><div class="keyrow" id="steer-key"></div><svg id="steer" viewBox="0 0 900 290" role="img" aria-label="Real-robot success per task for GR00T N1.7 and pi0.5 in four conditions"></svg></div>
-   <figcaption>Real-robot success per task, 10 trials per bar, for each expert policy alone, with touch, steered, and steered with touch. Steering matches or raises every task; it turns the tissue task, which the policies alone rarely complete, into a mostly successful one, and brings the handover to every trial. A dash marks a condition that was not run.</figcaption></figure>
+<div class="pills" id="tel-pills"><button class="pill" type="button" data-k="toy" aria-pressed="false">Toy pick-and-place</button><button class="pill" type="button" data-k="mug" aria-pressed="false">Mug into backpack</button><button class="pill" type="button" data-k="bag" aria-pressed="false">Bag into box</button><button class="pill" type="button" data-k="toyweight" aria-pressed="false" data-demo="1">Toy by weight</button><button class="pill" type="button" data-k="handover" aria-pressed="true">Tissue-box handover</button><button class="pill" type="button" data-k="tissue" aria-pressed="false">Pull a tissue</button><button class="pill" type="button" data-k="cup" aria-pressed="false">Heavy-light cup</button><button class="pill" type="button" data-k="plug" aria-pressed="false" data-demo="1">Plug into power strip</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button><button class="pill" type="button" disabled title="Task coming soon">Coming soon</button></div>
+<div class="player"><video id="tel-video" src="project_page/videos/teleop_handover.mp4?v=5" poster="project_page/posters/teleop_handover.jpg?v=5" controls autoplay muted loop playsinline preload="auto" aria-label="Steered GR00T N1.7 rollout: head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time"></video></div>
+<figure><div class="card anim"><div class="keyrow" id="steer-key"></div><svg id="steer" viewBox="0 0 900 484" role="img" aria-label="Real-robot success per task for eight baseline policies (GR00T N1.7, pi0.5, ViTacFormer, T-Rex, each with and without touch) and for steered GR00T N1.7"></svg></div>
+   <figcaption>Real-robot success per task, 10 trials per bar (24 for toy by weight), for eight expert policies with and without touch and for steered GR00T N1.7 (on the toy task, GR00T with touch). Steering lifts every task it was run on to 70–100%. A dash marks a condition not yet run; hover a bar for its count.</figcaption></figure>
 
 
 
@@ -482,7 +482,7 @@ try{navigator.clipboard.writeText(t.textContent).then(done)}catch(e){const r=doc
 <script>
 (function(){const P=[...document.querySelectorAll('#tel-pills .pill')],V=document.getElementById('tel-video');
 P.forEach(b=>b.onclick=()=>{const k=b.dataset.k;P.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-V.poster='project_page/posters/teleop_'+k+'.jpg?v=4';V.setAttribute('aria-label',(b.dataset.demo?'Episode from the dataset':'GlobMP rollout')+': head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time');V.src='project_page/videos/teleop_'+k+'.mp4?v=4';const q=V.play();if(q&&q.catch)q.catch(()=>{});});})();
+V.poster='project_page/posters/teleop_'+k+'.jpg?v=5';V.setAttribute('aria-label',(b.dataset.demo?'Episode from the dataset':'Steered GR00T N1.7 rollout')+': head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time');V.src='project_page/videos/teleop_'+k+'.mp4?v=5';const q=V.play();if(q&&q.catch)q.catch(()=>{});});})();
 </script>
 <script>
 (function(){var io=null;
@@ -628,21 +628,30 @@ function txt(p,x,y,s,a){var t=el('text',Object.assign({x:x,y:y},a||{}),p);t.text
 function tip(g,s){var t=el('title',{},g);t.textContent=s}
 
 
-var COND=[['policy','#d3cdc0'],['policy + touch','#948c7e'],['steered','#a5c8b8'],['touch + steered','#6f9e8a']];
-var TK=['Tissue','Handover','Toy','Mug'];
-var RES={'GR00T N1.7':[[[1,10],[5,10],[0,10],[5,10]],[null,[3,10],[0,10],[9,10]],[[5,10],[10,10],[5,10],[9,10]],[[6,10],[10,10],[7,10],[9,10]]],
-         'π0.5':[[[2,10],[10,10],[0,10],[7,10]],[null,[6,10],[0,9],[8,10]],[[5,10],[10,10],[5,10],[8,10]],[[6,10],[10,10],[7,10],[8,10]]]};
+var COND=[['GR00T N1.7','#d9d2c5'],['GR00T N1.7 + touch','#a89f90'],['π0.5','#e3cfae'],['π0.5 + touch','#b8986a'],['ViTacFormer','#c9d0d8'],['ViTacFormer + touch','#8d99a6'],['T-Rex','#dcc9cf'],['T-Rex + touch','#a88d97'],['steered GR00T N1.7 (ours)','#4e8470']];
+var TK=['Mug','Handover','Tissue','Toy','Cup','Bag','Toy by weight','Plug'];
+// robot-station deployments (results_table.csv, 2026-12-23) and steered runs (steer_passing_tasks); [successes, trials], null = not run
+var RES=[[[2,10],[7,10],[5,10],[2,10],[0,10],[4,10],[2,24],[0,10]],
+ [[4,10],[7,10],[4,10],[2,10],[3,10],[8,10],[0,24],[0,10]],
+ [[2,10],[6,10],[6,10],[3,10],[7,10],[4,10],[0,24],[0,9]],
+ [[1,10],[2,10],[1,10],[3,10],[3,10],[7,10],[1,24],[0,10]],
+ [[0,10],[6,10],[4,10],[0,10],[0,10],[0,10],[0,24],[0,10]],
+ [[0,10],[2,10],[4,10],[0,10],[0,10],[2,10],[1,24],[0,10]],
+ [[0,10],[7,10],[7,10],[1,10],[1,10],[6,10],[2,24],[0,2]],
+ [[0,10],[8,10],[5,10],[0,10],[0,10],[7,10],[2,24],[0,10]],
+ [[9,10],[10,10],[9,10],[10,10],[7,10],[10,10],null,null]];
+var NOTE={'8,3':' (steered GR00T N1.7 + touch)'};
 
 var key=document.getElementById('steer-key');COND.forEach(function(c){var s=document.createElement('span');s.innerHTML='<i style="background:'+c[1]+';height:10px;width:10px;border-radius:2px"></i>'+c[0];key.appendChild(s)});
- var svg=document.getElementById('steer'),fams=Object.keys(RES),PW=405,B=250,H=210;
- fams.forEach(function(f,fi){var ox=55+fi*(PW+35);txt(svg,ox+PW/2,22,f,{'text-anchor':'middle','font-size':15,'font-weight':600});
-  [0,25,50,75,100].forEach(function(v){var y=B-H*v/100;el('line',{x1:ox,x2:ox+PW,y1:y,y2:y,stroke:'#1a171418'},svg);if(fi==0)txt(svg,ox-6,y+4,v+'%',{'text-anchor':'end','font-size':11,fill:'#1a171499'})});
-  var gw=PW/4,bw=(gw-18)/4;TK.forEach(function(tn,ti){var gx=ox+ti*gw+9;txt(svg,gx+2*bw,B+18,tn,{'text-anchor':'middle','font-size':13,'font-style':'italic'});
-   COND.forEach(function(c,ci){var v=RES[f][ci][ti],x=gx+ci*bw,g=el('g',{},svg),d=(ti*0.45+ci*0.12+fi*0.2);
-    if(!v){txt(g,x+bw/2,B-6,'–',{'text-anchor':'middle','font-size':16,fill:'#1a171480'});tip(g,f+', '+tn+', '+c[0]+': not run');return}
+ var svg=document.getElementById('steer'),L=46,PW=900-L-6,H=170,RH=250,gw=PW/4,bw=(gw-22)/9.5;
+ [0,1].forEach(function(r){var B=26+H+r*RH;
+  [0,25,50,75,100].forEach(function(v){var y=B-H*v/100;el('line',{x1:L,x2:L+PW,y1:y,y2:y,stroke:'#1a171418'},svg);txt(svg,L-6,y+4,v+'%',{'text-anchor':'end','font-size':11,fill:'#1a171499'})});
+  for(var q=0;q<4;q++){(function(ti){var tn=TK[ti],gx=L+(ti%4)*gw+11;txt(svg,gx+4.75*bw,B+20,tn,{'text-anchor':'middle','font-size':13,'font-style':'italic'});
+   COND.forEach(function(c,ci){var v=RES[ci][ti],x=gx+ci*bw+(ci==8?bw*0.5:0),g=el('g',{},svg),d=((ti%4)*0.3+ci*0.06+r*0.3);
+    if(!v){txt(g,x+bw/2,B-6,'–',{'text-anchor':'middle','font-size':16,fill:'#1a171480'});tip(g,tn+', '+c[0]+': not run');return}
     var h=Math.max(H*v[0]/v[1],1.5);el('rect',{x:x+1,y:B-h,width:bw-2,height:h,rx:2,fill:c[1],class:'grow',style:'--d:'+d+'s;--dur:1.1s'},g);
-    txt(g,x+bw/2,B-h-4,Math.round(100*v[0]/v[1]),{'text-anchor':'middle','font-size':9.5,class:'fade',style:'--d:'+(d+0.9)+'s'});
-    tip(g,f+', '+tn+', '+c[0]+': '+v[0]+'/'+v[1])})})});
+    if(ci==8||v[0]>0)txt(g,x+bw/2,B-h-4,Math.round(100*v[0]/v[1]),{'text-anchor':'middle','font-size':ci==8?10.5:8.5,'font-weight':ci==8?700:400,class:'fade',style:'--d:'+(d+0.9)+'s'});
+    tip(g,tn+', '+c[0]+(NOTE[ci+','+ti]||'')+': '+v[0]+'/'+v[1])})})(r*4+q)}});
 var box=document.getElementById('steer').parentNode;
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var c=e.target.classList;if(e.isIntersecting){if(!c.contains('in')){void e.target.offsetWidth;c.add('in')}}else if(e.intersectionRatio===0){c.remove('in')}})},{threshold:[0,.3]}).observe(box)}else box.classList.add('in');
 })();

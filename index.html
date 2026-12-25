@@ -10,7 +10,7 @@
 <style>
 /* Layout: T-Rex article layout. Full-screen hero video, then a sticky contents list on the left of one 965px reading column; cream "day" theme with gold accents. Single deliberate light theme. */
 :root{
-  --cream:#fbf9f5; --ink:#1a1714; --gold:var(--accent); --gold-bright:var(--accent);
+  --cream:#ffffff; --ink:#1a1714; --gold:var(--accent); --gold-bright:var(--accent);
   --line:#1a171424; --line-strong:#1a171447; --muted:#1a171499; --text:#1a1714e6;
   --hero-bg:#050505; --white:#ffffff;
   --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -331,19 +331,19 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
        <a class="link" href="https://huggingface.co/GlobalMotionPlanning/GlobMP" target="_blank" rel="noopener">Code and data (Hugging Face)</a>
      </div>
      <div class="logos"><img src="project_page/figs/samsung_logo.svg" width="7051" height="1080" alt="Samsung" style="height:24px;width:auto"></div>
-       <img class="teaser" src="project_page/figs/teaser_steering.gif?v=7" width="1080" height="900" alt="Animation of steering in a receding-horizon loop: at each chunk a policy proposes its next motion (grey, dashed), red where it would hit an obstacle; GlobMP returns the closest smooth motion inside a tube around the proposal that clears every obstacle, the robot drives it, and the next chunk is proposed from there.">
+       <img class="teaser" src="project_page/figs/teaser_steering.gif?v=8" width="1080" height="900" alt="Animation of steering in a receding-horizon loop: at each chunk a policy proposes its next motion (grey, dashed), red where it would hit an obstacle; GlobMP returns the closest smooth motion inside a tube around the proposal that clears every obstacle, the robot drives it, and the next chunk is proposed from there.">
      </div>
    </header>
 
 <h2 id="method">Method</h2>
     <p class="lead">Planning and steering as one continuous-time program</p>
     <p>GlobMP represents each motion as a piecewise polynomial, so every constraint, whether an obstacle, a separation between robots, or closeness to a learned policy's proposal, becomes a polynomial that must stay nonnegative over the whole motion, not only at sampled times. A gradient projection method alternates a step that lowers the smoothness cost with a restoration step that makes the curve feasible again. Every iterate stays feasible, and under mild assumptions the cost approaches the <b>global optimum</b> as the number of pieces grows.</p>
-    <figure><div class="steps2"><img class="fig-img" src="project_page/figs/bernstein_hull.gif?v=7" width="960" height="720" loading="lazy" alt="Animation: a cubic Bezier curve with four control points and its shaded convex hull; the middle control points move and the curve follows, turning red where it enters a circular obstacle."><img class="fig-img" src="project_page/figs/cost_step.gif?v=7" width="650" height="345" loading="lazy" alt="A cost step alone: a curve with fixed endpoints arcs above a circular obstacle; gradient steps on the smoothness cost move only the free control points, the curve flattens and the cost falls, and after about a dozen steps the smoother curve dips into the obstacle (red), so restoration is needed."><img class="fig-img" src="project_page/figs/restoration_left.gif?v=7" width="710" height="462" loading="lazy" alt="Restoration: the free control points move a curve that passes through a circular obstacle up and out of it, until it is feasible at every instant."></div>
+    <figure><div class="steps2"><img class="fig-img" src="project_page/figs/bernstein_hull.gif?v=8" width="960" height="720" loading="lazy" alt="Animation: a cubic Bezier curve with four control points and its shaded convex hull; the middle control points move and the curve follows, turning red where it enters a circular obstacle."><img class="fig-img" src="project_page/figs/cost_step.gif?v=8" width="650" height="345" loading="lazy" alt="A cost step alone: a curve with fixed endpoints arcs above a circular obstacle; gradient steps on the smoothness cost move only the free control points, the curve flattens and the cost falls, and after about a dozen steps the smoother curve dips into the obstacle (red), so restoration is needed."><img class="fig-img" src="project_page/figs/restoration_left.gif?v=8" width="710" height="462" loading="lazy" alt="Restoration: the free control points move a curve that passes through a circular obstacle up and out of it, until it is feasible at every instant."></div>
    <figcaption><b>Left:</b> a polynomial curve is set by its control points and stays inside their convex hull; fixing the degree does not discretize time. <b>Middle, cost step:</b> only the free control points move, so the start and goal never change; the curve gets smoother but can enter an obstacle. <b>Right, restoration:</b> the free control points move the curve back out until every constraint holds at every instant. GlobMP alternates the two.</figcaption></figure>
 
 <h2 id="experiments">Performance</h2>
     <p class="lead">Tightness and cost on synthetic instances</p>
-    <figure><div class="card synth" data-src="project_page/figs/svg/fig_synth1.svg?v=7" data-fallback="project_page/figs/fig_synth1_gold.png" role="img" aria-label="Tightness and cost"></div><figcaption>Clearance of the returned trajectory on one instance (a) and on all instances (b), and cost relative to GlobMP against the number of robots (c). Below zero is a violation.</figcaption></figure>
+    <figure><div class="card synth" data-src="project_page/figs/svg/fig_synth1.svg?v=8" data-fallback="project_page/figs/fig_synth1_gold.png" role="img" aria-label="Tightness and cost"></div><figcaption>Clearance of the returned trajectory on one instance (a) and on all instances (b), and cost relative to GlobMP against the number of robots (c). Below zero is a violation.</figcaption></figure>
 
 <h2 id="applications">Applications</h2>
 <h3 id="steering">Humanoid dexterous manipulation</h3>

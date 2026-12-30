@@ -123,7 +123,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .tile.todo small{font-size:13px;color:#1a1714b3;line-height:1.3}
 .tile.todo b i{font-style:normal;color:var(--muted);font-weight:400}
 .tile span{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:999px;background:#1a17148c;color:#fff;font-size:11.5px;line-height:1.5}
-@media (max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));max-height:460px}}
+@media (max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lim{margin:8px 0 0;padding-left:30px}
 .lim p{margin:14px 0 0;font-size:18px;line-height:1.6}
 @media (max-width:760px){.lim{padding-left:0}}
@@ -296,7 +296,7 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
 </head>
 <body>
 <section class="hero" aria-label="GlobMP">
-  <video src="project_page/videos/hero_split11.mp4?v=3" poster="project_page/posters/hero_split10.jpg" width="2592" height="990" autoplay muted loop playsinline preload="auto" aria-label="Split view: on the left, the Robotarium video starts on GlobMP in Corridor-Bay and zooms out to all planners on all five maps; on the right, a bimanual-hand clip zooms out in mirror image to a grid of the same size: real deployments of GR00T N1.7 and pi0.5 with and without touch, T-Rex with touch, and GlobMP-steered GR00T N1.7, on five tasks."></video>
+  <video src="project_page/videos/hero_split12.mp4?v=1" poster="project_page/posters/hero_split12.jpg" width="2592" height="990" autoplay muted loop playsinline preload="auto" aria-label="Split view: on the left, the Robotarium video starts on GlobMP in Corridor-Bay and zooms out to all planners on all five maps; on the right, a bimanual-hand clip zooms out in mirror image to a grid of the same size: real robot trials of GR00T N1.7, pi0.5, ViTacFormer, T-Rex and GlobMP-steered GR00T N1.7, on five tasks, at 1.35 times real speed."></video>
   <a class="scroll-cue" href="#content">Scroll to explore</a>
 </section>
 
@@ -355,7 +355,7 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
 <!-- NOTE: the steered clips (videos/deploy/*_steered.mp4) are rendered from the hq/ streams of the Dec 2026 steer_collect runs; their wrist files are saved under swapped names (left_wrist.mp4 shows the RIGHT hand) and the renderer swaps them back. Baseline clips are re-laid-out from each run's video.mp4 and only say "wrist cameras". -->
 <div class="pills" id="tel-pills"><button class="pill" type="button" data-k="handover" aria-pressed="true">Tissue-box handover</button><button class="pill" type="button" data-k="mug" aria-pressed="false">Mug into backpack</button><button class="pill" type="button" data-k="tissue" aria-pressed="false">Pull a tissue</button><button class="pill" type="button" data-k="toy" aria-pressed="false">Toy pick-and-place</button><button class="pill" type="button" data-k="cup" aria-pressed="false">Heavy-light cup</button><button class="pill" type="button" data-k="bag" aria-pressed="false">Bag into box</button><button class="pill" type="button" data-k="toyweight" aria-pressed="false">Toy by weight</button><button class="pill" type="button" data-k="plug" aria-pressed="false">Plug into power strip</button></div>
 <div class="pills modes" id="mode-pills"><button class="pill ours" type="button" data-m="steered" aria-pressed="true">GlobMP-steered GR00T N1.7 (ours)</button><button class="pill" type="button" data-m="gr00t" aria-pressed="false">GR00T N1.7</button><button class="pill" type="button" data-m="pi05" aria-pressed="false">π0.5</button><button class="pill" type="button" data-m="vitacformer_tactile" aria-pressed="false">ViTacFormer</button><button class="pill" type="button" data-m="trex_tactile" aria-pressed="false">T-Rex</button></div>
-<div class="player"><video id="tel-video" src="project_page/videos/deploy/handover_steered.mp4?v=10" poster="project_page/posters/deploy_handover_steered.jpg" controls autoplay muted loop playsinline preload="auto" aria-label="GlobMP-steered GR00T N1.7 on the tissue-box handover: head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time"></video></div>
+<div class="player"><video id="tel-video" src="project_page/videos/deploy/handover_steered.mp4?v=11" poster="project_page/posters/deploy_handover_steered.jpg" controls autoplay muted loop playsinline preload="auto" aria-label="GlobMP-steered GR00T N1.7 on the tissue-box handover: head camera, both wrist cameras, the ten fingertip pressure maps, and the fingertip force of each hand over time"></video></div>
 <p class="clipnote" id="clip-note"></p>
 <figure><div class="card anim"><div class="keyrow" id="steer-key"></div><svg id="steer" viewBox="0 0 900 484" role="img" aria-label="Real-robot success per task for four baseline policies (GR00T N1.7, pi0.5, ViTacFormer, T-Rex) and for steered GR00T N1.7"></svg></div>
    <figcaption>Real-robot success per task, 10 trials per bar (24 for toy by weight), for four expert policies and for steered GR00T N1.7 (on the toy task, a GR00T that also reads the fingertips). Steering lifts every task to 60–100%; hover a bar for its count.</figcaption></figure>
@@ -395,7 +395,7 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
     <div class="wall" id="wall" aria-label="Recorded episodes, one per task"></div>
 
 <h3 id="multirobot">Multi-robot experiments</h3>
-    <p class="lead">Robotarium, twelve robots, five scenarios, six planners (5&times; speed)</p>
+    <p class="lead">Robotarium, twelve robots, five scenarios, six planners (all scenarios at 3&times; speed, a single scenario at 5&times;)</p>
     <div id="mwrap"><div class="mtabs"><button class="mbtn on" data-s="all">All scenarios</button><button class="mbtn" data-s="crossroom">Cross-Room</button><button class="mbtn" data-s="corridor">Conveyor</button><button class="mbtn" data-s="corridorbay">Corridor-Bay</button><button class="mbtn" data-s="shelf">Drop-Region</button><button class="mbtn" data-s="empty">Empty</button></div>
     <div class="mgrid" id="mgrid"><div class="mcell"><video muted loop playsinline preload="metadata" data-m="CD"></video><div class="mname">CD</div></div><div class="mcell"><video muted loop playsinline preload="metadata" data-m="MMD-CBS"></video><div class="mname">MMD-CBS</div></div><div class="mcell"><video muted loop playsinline preload="metadata" data-m="PCD-SHD"></video><div class="mname">PCD-SHD</div></div><div class="mcell"><video muted loop playsinline preload="metadata" data-m="Final"></video><div class="mname">Final Proj.</div></div><div class="mcell"><video muted loop playsinline preload="metadata" data-m="DiRecT"></video><div class="mname">DiRecT</div></div><div class="mcell us"><video muted loop playsinline preload="metadata" data-m="GlobMP"></video><div class="mname">GlobMP (ours)</div></div></div>
     <figure id="mall" style="display:none;max-width:1000px"><video src="project_page/videos/robotarium_all.mp4?v=7" poster="project_page/posters/robotarium_all.jpg?v=7" muted loop playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000"></video></figure></div>
@@ -434,8 +434,8 @@ h4{margin:34px 0 0;font-weight:400;font-size:clamp(20px,1.6vw,22px);line-height:
 <h2 id="code">Quick Start</h2>
     <p class="lead">Code on GitHub and Hugging Face</p>
 <pre><code>git clone https://github.com/GlobalMotionPlanning/GlobMP.git
-cd globmp
-pip install -e .
+cd GlobMP
+pip install -e ".[test]"
 python -m pytest globmp/tests    # about 10 s on one CPU core</code></pre>
 
 <h2 id="citation">Citation</h2>
@@ -487,7 +487,7 @@ function nm(b){return b.textContent}
 function show(){M.forEach(function(b){var ok=!!D[k+'_'+b.dataset.m];b.disabled=!ok;b.title=ok?'':'not run on this task';b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});
  T.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
  var d=D[k+'_'+m],tn=nm(T.find(function(b){return b.dataset.k===k})),mn=nm(M.find(function(b){return b.dataset.m===m}));
- V.removeAttribute('poster');V.src='project_page/videos/deploy/'+k+'_'+m+'.mp4?v=10';V.setAttribute('aria-label',mn+' on '+tn);
+ V.removeAttribute('poster');V.src='project_page/videos/deploy/'+k+'_'+m+'.mp4?v=11';V.setAttribute('aria-label',mn+' on '+tn);
  N.innerHTML='<b>'+mn+'</b>'+(k==='toy'&&m==='steered'?' (a GR00T that also reads the fingertips)':'')+' on '+tn.toLowerCase()+': '+d[0]+'/'+d[1]+' successful trials on the robot. This clip: '+(d[2]==='success'?'a success':'a failure')+(m==='steered'?'.':(d[2]==='success'?' (one of the successful trials).':' (no trial succeeded).'));
  var q=V.play();if(q&&q.catch)q.catch(function(){})}
 T.forEach(function(b){b.onclick=function(){k=b.dataset.k;if(!D[k+'_'+m])m='gr00t';show()}});

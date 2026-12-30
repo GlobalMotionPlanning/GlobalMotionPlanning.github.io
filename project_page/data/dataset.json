@@ -1,7 +1,7 @@
 {
  "updated": "2026-11-04",
  "split": "train",
- "planned_tasks": 12,
+ "planned_tasks": 8,
  "tactile_modalities": 3,
  "skills": [
   "Grasp",
